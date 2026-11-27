@@ -1,3 +1,5 @@
+<img src="profile.jpg" alt="Durjoy Kumar Shaha" width="150" align="right">
+
 # Hi, I'm Durjoy Kumar Shaha 👋
 
 CSE undergraduate at **American International University-Bangladesh (AIUB)**, CGPA 3.81/4.00. I build web systems and machine learning models for medical imaging.
@@ -29,3 +31,4 @@ CSE undergraduate at **American International University-Bangladesh (AIUB)**, CG
 
 ## Contact
 📧 durjoys957@gmail.com
+🔗 [LinkedIn](https://www.linkedin.com/in/durjoy-saha-316892414/) · [GitHub](https://github.com/durjoys957)
