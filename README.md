@@ -14,9 +14,9 @@ CSE undergraduate at **American International University-Bangladesh (AIUB)**, CG
 - **Diabetic retinopathy detection** with CNNs (in progress)
 
 ## Projects
-- **Hotel Management System**: reservations, guests and room availability (PHP, MySQL)
-- **Gadget Shop Management System**: OOP retail system
-- **Travel Agency Management System**: OOP bookings and packages
+- [**Hotel Management System**](https://github.com/durjoys957/hotel_management): reservations, guests and room availability (PHP, MySQL)
+- [**Gadget Shop Management System**](https://github.com/durjoys957/GadgetStation): OOP retail system
+- [**Travel Agency Management System**](https://github.com/durjoys957/AeroFly): OOP bookings and packages
 
 ## Tech
 ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white)
