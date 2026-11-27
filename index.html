@@ -47,25 +47,51 @@ dt{font-weight:500}dd{margin:0}
 footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--mute)}
 @media(max-width:46rem){.hero{grid-template-columns:1fr}.photo{max-width:15rem;order:-1}.tl li,dl{grid-template-columns:1fr;gap:.2rem}}
 @media(prefers-reduced-motion:no-preference){}
+
+html{scroll-padding-top:4.5rem}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.bar.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+nav{align-items:center;padding:.9rem 0}
+nav .brand{font:800 1.2rem "Bricolage Grotesque",sans-serif;margin-right:auto}
+nav a:not(.brand){background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:background-size .3s ease,color .2s;padding-bottom:2px;text-decoration:none!important}
+nav a:not(.brand):hover,nav a.on{background-size:100% 2px;color:var(--accent)}
+nav .cvlink{border:2px solid var(--accent);border-radius:.4rem;padding:.1rem .8rem;color:var(--accent);transition:background-color .25s,color .25s}
+nav .cvlink:hover{background-color:var(--accent);color:var(--bg)}
+.btn{transition:transform .25s ease,background-color .25s,color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(15,92,87,.25)}
+.btn.alt:hover{background:var(--accent);color:var(--bg)}
+.item{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.item:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.photo{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.photo:hover{transform:scale(1.03) rotate(-1deg)}
+@media(max-width:46rem){nav{gap:.4rem .9rem;font-size:.95rem}nav .brand{flex-basis:100%}html{scroll-padding-top:6.5rem}}
+@media(prefers-reduced-motion:no-preference){
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .item.rv.in:hover{transform:translateY(-6px);transition-delay:0s}
+.hero h1,.hero .lead,.hero .btns,.photo{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .lead{animation-delay:.12s}.hero .btns{animation-delay:.24s}.photo{animation-delay:.1s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav aria-label="Main">
+<header class="bar"><div class="wrap"><nav aria-label="Main"><a class="brand" href="#top">Durjoy</a>
 <a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
-</nav>
-
-<header class="hero">
+<a class="cvlink" href="Durjoy_Kumar_Shaha_CV.pdf" download>CV</a></nav></div></header>
+<div class="wrap" id="top">
+<div class="hero">
 <div>
 <h1>Durjoy Kumar Shaha</h1>
 <p class="lead">CSE undergraduate at AIUB building web systems and machine learning models that read medical images. Currently researching diabetic retinopathy detection for my thesis.</p>
 <div class="btns">
 <a class="btn main" href="#projects">See my projects</a>
-<a class="btn alt" href="Durjoy_Kumar_Shaha_CV.pdf">Download CV</a>
+<a class="btn alt" href="Durjoy_Kumar_Shaha_CV.pdf" download>Download CV</a>
 </div>
 </div>
 <img class="photo" src="profile.jpg" width="640" height="800" alt="Portrait of Durjoy Kumar Shaha in a black blazer and purple shirt">
-</header>
+</div>
 </div>
 
 <main>
@@ -132,5 +158,21 @@ footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--mute)}
 <p><a href="mailto:durjoys957@gmail.com">durjoys957@gmail.com</a> · <a href="https://github.com/durjoys957">GitHub</a> · <a href="https://www.linkedin.com/in/durjoy-saha-316892414/">LinkedIn</a></p>
 <p>Tongi, Gazipur, Bangladesh</p>
 </div></footer>
+<script>
+(function(){
+var d=document,h=d.documentElement;h.classList.add('js');
+var bar=d.querySelector('.bar');
+function sc(){bar.classList.toggle('scrolled',scrollY>8)}
+addEventListener('scroll',sc,{passive:true});sc();
+if(!('IntersectionObserver' in window)){d.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+d.querySelectorAll('section h2,.feature,dl,.tl li,.grid>.item,section .item,footer .wrap>*').forEach(function(el,i){
+ var sib=Array.prototype.indexOf.call(el.parentNode.children,el);
+ el.classList.add('rv');el.style.setProperty('--d',Math.min(sib,5)*.08+'s');io.observe(el)});
+var links=[].slice.call(d.querySelectorAll('nav a[href^="#"]:not(.brand)'));
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+d.querySelectorAll('main section,footer').forEach(function(x){so.observe(x)});
+})();
+</script>
 </body>
 </html>
